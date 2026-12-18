@@ -18,9 +18,12 @@ jobs:
           go-version: '1.23'
 
       - name: Extract and Parse Issue Data
+        # The body is attacker-controlled; through env it stays data and cannot become shell code.
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
         run: |
           echo "Extracting issue data..."
-          echo "${{ github.event.issue.body }}" > issue_body.txt
+          printf '%s\n' "$ISSUE_BODY" > issue_body.txt
           go run parser.go
 
       - name: Commit and push changes
