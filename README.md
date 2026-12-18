@@ -1,6 +1,8 @@
 
 # Hacker Taboo
 
+English · [Kurmancî](README.kmr.md)
+
 Welcome to **Hacker Taboo!** This repository is dedicated to creating a fun and educational **Taboo-style card game** for hackers! Our goal is to compile a vast collection of cards covering topics like **computer science, cybersecurity, electronics, hacking, open source, and more!**
 
 ## 🚀 How to Play
