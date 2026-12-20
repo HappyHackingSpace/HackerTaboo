@@ -5,6 +5,10 @@ on:
     types:
       - closed
 
+# The job pushes cards.json back to main; the org default token is read-only.
+permissions:
+  contents: write
+
 jobs:
   update-json:
     runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'hhs' }}
@@ -31,5 +35,7 @@ jobs:
           git config --global user.name 'github-actions'
           git config --global user.email 'github-actions@github.com'
           git add cards.json
+          # Every closed issue triggers this, but only complete new cards change cards.json.
+          if git diff --cached --quiet; then echo "No card change."; exit 0; fi
           git commit -m "Update cards.json with closed issue #${{ github.event.issue.number }}"
           git push
