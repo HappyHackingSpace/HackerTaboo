@@ -5,6 +5,10 @@ on:
     types:
       - closed
 
+# Only the push of cards.json needs the token.
+permissions:
+  contents: write
+
 jobs:
   update-json:
     runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'hhs' }}
